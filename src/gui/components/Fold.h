@@ -109,7 +109,8 @@ public:
     }
 
 private:
-    static constexpr double GAP = 4.0;
+    // The space over the body. The parent adds no spacing of its own, which would go in one step once this hides.
+    static constexpr double GAP = 14.0;
 
     ttk::Box *_body = nullptr;
     ttk::Anim::Tween _slide;

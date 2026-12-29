@@ -80,7 +80,8 @@ BuildCard::BuildCard(Reach *reach, const Catalog::Build &build, std::function<vo
 
     // --- state ---
 
-    ttk::Box *state = layout->append(ttk::Box::row());
+    ttk::Box *folding = layout->append(ttk::Box::column());
+    ttk::Box *state = folding->append(ttk::Box::row());
     state->spacing(10.0)->cross(ttk::Box::Place::Centre);
 
     ttk::Wrap *pills = state->append(std::make_unique<ttk::Wrap>());
@@ -103,7 +104,7 @@ BuildCard::BuildCard(Reach *reach, const Catalog::Build &build, std::function<vo
 
     // --- options ---
 
-    _fold = layout->append(std::make_unique<Fold>());
+    _fold = folding->append(std::make_unique<Fold>());
 
     ttk::Box *options = _fold->body();
 
