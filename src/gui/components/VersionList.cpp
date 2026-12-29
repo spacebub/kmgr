@@ -12,7 +12,6 @@
 #include "gui/components/Wash.h"
 #include "ttk/draw/Theme.h"
 #include "ttk/draw/Typeface.h"
-#include "ttk/toolkit/Root.h"
 
 VersionList::VersionList(const bool compact, std::function<void(int)> picked)
     : _compact(compact), _picked(std::move(picked)) {
@@ -22,11 +21,7 @@ VersionList::VersionList(const bool compact, std::function<void(int)> picked)
 void VersionList::set_rows(std::vector<Row> rows) {
     _rows = std::move(rows);
 
-    if (root() != nullptr) {
-        root()->relayout();
-    }
-
-    invalidate();
+    rearrange();
 }
 
 void VersionList::set_current(const int index) {

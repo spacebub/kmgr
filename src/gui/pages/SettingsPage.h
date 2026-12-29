@@ -40,6 +40,10 @@ public:
     void arrange(ttk::Typeface &type) override;
     bool clips(BLRect &region) const override;
 
+protected:
+    // The page paints nothing of its own, and each child repaints where it moved.
+    void repaint_moved(const BLRect & /*was*/) const override {}
+
 private:
     class Rail : public ttk::Widget {
     public:

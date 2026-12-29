@@ -33,9 +33,7 @@ void Choice::set_options(std::vector<std::string> options) {
 
     _marked = false;
 
-    if (root() != nullptr) {
-        root()->relayout();
-    }
+    rearrange();
 }
 
 void Choice::set_current(const int index) {
@@ -45,11 +43,7 @@ void Choice::set_current(const int index) {
 
     _current = index;
 
-    if (root() != nullptr) {
-        root()->relayout();
-    }
-
-    invalidate();
+    rearrange();
 }
 
 void Choice::set_disabled(std::vector<int> disabled) {

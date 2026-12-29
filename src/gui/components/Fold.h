@@ -51,7 +51,7 @@ public:
         _slide.run(open ? 1.0F : 0.0F, now(), 0.22, ttk::Anim::Curve::CubicOut);
         _settling = true;
         wake();
-        root()->relayout();
+        rearrange();
     }
 
     double natural_height(ttk::Typeface &type, const double width) override {
@@ -89,8 +89,8 @@ public:
     bool advance(const double now) override {
         _slide.advance(now);
 
-        if (_settling && root() != nullptr) {
-            root()->relayout();
+        if (_settling) {
+            rearrange();
         }
 
         invalidate();

@@ -83,10 +83,7 @@ void TitleBar::sync(const Page page, const bool homeBadge, const std::string &tr
 
     if (_trailing != trailing) {
         _trailing = trailing;
-
-        if (root() != nullptr) {
-            root()->relayout();
-        }
+        rearrange();
     }
 
     _shade->glyph(shade_glyph());

@@ -44,6 +44,10 @@ public:
     double natural_height(ttk::Typeface &type, double width) override;
     void arrange(ttk::Typeface &type) override;
 
+protected:
+    // The page paints nothing of its own, and each child repaints where it moved.
+    void repaint_moved(const BLRect & /*was*/) const override {}
+
 private:
     enum class Section : std::uint8_t {
         Builds,

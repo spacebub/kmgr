@@ -35,6 +35,9 @@ public:
     void arrange(ttk::Typeface &type) override;
     void paint(const ttk::Painter &painter) override;
 
+    // The mark under a tab reaches a pixel below the box.
+    [[nodiscard]] BLRect drawn() const override { return BLRect{_box.x, _box.y, _box.w, _box.h + 1.0}; }
+
     bool press(const ttk::Pointer &at) override;
     void release(const ttk::Pointer &at) override;
     bool key(const ttk::Key &pressed) override;

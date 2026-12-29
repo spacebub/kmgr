@@ -20,6 +20,10 @@ public:
     void arrange(ttk::Typeface &type) override;
     void paint(const ttk::Painter &painter) override;
 
+protected:
+    // The background is the same wherever the children lie, and each child repaints where it moved.
+    void repaint_moved(const BLRect & /*was*/) const override {}
+
 private:
     TitleBar *_bar;
     Widget *_pages;

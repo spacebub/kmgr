@@ -12,7 +12,6 @@
 #include "gui/components/SectionTabs.h"
 #include "ttk/draw/Theme.h"
 #include "ttk/draw/Typeface.h"
-#include "ttk/toolkit/Root.h"
 
 namespace {
 constexpr double SIDES = 26.0;
@@ -34,9 +33,7 @@ void SectionTabs::set_tabs(std::vector<Tab> tabs) {
         _tabs.push_back(Held{.tab = std::move(tab)});
     }
 
-    if (root() != nullptr) {
-        root()->relayout();
-    }
+    rearrange();
 }
 
 void SectionTabs::set_note(const int index, const std::string &note) {
@@ -47,9 +44,7 @@ void SectionTabs::set_note(const int index, const std::string &note) {
 
     _tabs[static_cast<size_t>(index)].tab.note = note;
 
-    if (root() != nullptr) {
-        root()->relayout();
-    }
+    rearrange();
 }
 
 void SectionTabs::set_current(const int index) {
@@ -59,9 +54,7 @@ void SectionTabs::set_current(const int index) {
 
     _current = index;
 
-    if (root() != nullptr) {
-        root()->relayout();
-    }
+    rearrange();
 }
 
 void SectionTabs::arrange(ttk::Typeface &type) {

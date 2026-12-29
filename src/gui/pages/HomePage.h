@@ -32,6 +32,10 @@ public:
     double natural_height(ttk::Typeface &type, double width) override;
     void arrange(ttk::Typeface &type) override;
 
+protected:
+    // The page paints nothing of its own, and each child repaints where it moved.
+    void repaint_moved(const BLRect & /*was*/) const override {}
+
 private:
     class Arrow : public ttk::Widget {
     public:
@@ -48,6 +52,9 @@ private:
         Below() : Box(Flow::Row) {}
 
         using Box::set_flow;
+
+    protected:
+        void repaint_moved(const BLRect & /*was*/) const override {}
     };
 
     [[nodiscard]] std::string_view status() const;
